@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panjtan Kids Academy — Shia Islamic Learning Portal (Prep to Grade 10)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (playful headers) & Plus Jakarta Sans (clean readability) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            emeraldDeep: '#064E3B',
+            tealRich: '#0F766E',
+            goldWarm: '#D97706',
+            goldSoft: '#FEF3C7',
+            creamBg: '#FDFBF7',
+            cardWarm: '#FFFFFF',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle Islamic geometric pattern background */
+    .islamic-pattern {
+      background-color: #064E3B;
+      background-image: radial-gradient(rgba(251, 191, 36, 0.14) 1.5px, transparent 1.5px),
+                        radial-gradient(rgba(251, 191, 36, 0.08) 1.5px, #064E3B 1.5px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    /* Custom scrollbar for horizontal pill strips on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth card elevation */
+    .video-card {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+    }
+    .video-card:hover {
+      transform: translateY(-4px);
+    }
+  </style>
+</head>
+<body class="bg-creamBg text-slate-800 font-sans antialiased selection:bg-amber-200 selection:text-emerald-950 min-h-screen flex flex-col">
+
+  <!-- Top Navigation & Hero Banner -->
+  <header class="islamic-pattern text-white shadow-lg relative overflow-hidden">
+    <!-- Decorative Arch Glow -->
+    <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-teal-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 relative z-10">
+      <!-- Top Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-emerald-700/60">
+        <div class="flex items-center gap-3">
+          <!-- Custom SVG Lantern & Crescent Logo -->
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-md shadow-amber-950/30 shrink-0">
+            <svg class="w-6 h-6 text-emerald-950" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L13.8 5.2L17.4 5.8L14.8 8.4L15.4 12L12 10.3L8.6 12L9.2 8.4L6.6 5.8L10.2 5.2L12 2Z" />
+              <path d="M7 14C7 12.9 7.9 12 9 12H15C16.1 12 17 12.9 17 14V18C17 19.7 15.7 21 14 21H10C8.3 21 7 19.7 7 18V14Z" fill-opacity="0.85"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-display text-xl sm:text-2xl font-bold tracking-tight text-white">Panjtan Kids Academy</h1>
+              <span class="hidden sm:inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/30">
+                Prep – Grade 10
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-emerald-200">Shia Learning Portal • Prep to Grade 10 (Ages 5 to 16)</p>
+          </div>
+        </div>
+
+        <!-- Action Controls: Favorites & Parent/Teacher Mode -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="favFilterBtn" onclick="toggleFavoritesFilter()"
+            class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-800/80 hover:bg-emerald-700 text-emerald-100 border border-emerald-600/70 transition cursor-pointer">
+            <svg id="favHeaderIcon" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+            </svg>
+            <span>Saved (<span id="savedCount">0</span>)</span>
+          </button>
+
+          <button id="parentModeBtn" onclick="toggleParentMode()"
+            class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-emerald-950 shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            </svg>
+            <span id="parentModeLabel">Parent / Teacher Mode</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Greeting & Search -->
+      <div class="mt-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="text-amber-300 font-semibold text-xs sm:text-sm uppercase tracking-wider mb-1">Assalamu Alaikum! Welcome Young Learners</p>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight text-white">
+            Explore Stories of Ahlul Bayt, Quran, Fiqh &amp; Urdu
+          </h2>
+          <p class="text-emerald-100/90 text-sm sm:text-base mt-2">
+            Pick your school grade and subject below to watch hand-picked, distraction-free Islamic videos from trusted Shia creators.
+          </p>
+        </div>
+
+        <!-- Search Box & Add Button (visible in Parent Mode) -->
+        <div class="w-full lg:w-96 flex flex-col gap-2.5">
+          <div class="relative">
+            <input type="text" id="searchInput" oninput="handleSearch(this.value)"
+              placeholder="Search stories, Imams, Wudu, Surah, Urdu..."
+              class="w-full pl-11 pr-10 py-3 rounded-2xl bg-white/95 text-slate-800 placeholder-slate-400 text-sm font-medium shadow-md focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            <svg class="w-5 h-5 text-emerald-700 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-3 text-slate-400 hover:text-slate-600 p-0.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <button id="addVideoBannerBtn" onclick="openAddModal()"
+            class="hidden w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-sm flex items-center justify-center gap-2 shadow-md transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>+ Add Custom YouTube Video or Playlist</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full">
+
+    <!-- Step 1: Age / Grade Selector Bar -->
+    <section class="mb-6">
+      <div class="flex items-center justify-between mb-2.5">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          Step 1: Choose Your Grade &amp; Age Group
+        </span>
+        <span id="activeAgeSummary" class="text-xs font-medium text-slate-500">Showing all grades (Ages 5–16)</span>
+      </div>
+
+      <div id="ageTabsContainer" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Step 2: Subject Category Pills -->
+    <section class="mb-7">
+      <div class="flex items-center justify-between mb-2.5">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+          Step 2: Pick an Islamic Subject
+        </span>
+        <button onclick="resetAllFilters()" class="text-xs font-semibold text-teal-700 hover:text-teal-900 underline cursor-pointer">
+          Reset Filters
+        </button>
+      </div>
+
+      <div id="subjectTabsContainer" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Results Status & Quick Creator Shortcuts -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-3 border-b border-slate-200/80">
+      <div>
+        <h3 id="resultsHeading" class="font-display text-lg sm:text-xl font-bold text-slate-900">
+          All Learning Videos
+        </h3>
+        <p id="resultsSubtext" class="text-xs sm:text-sm text-slate-500">
+          Click any video card to watch safely in the built-in classroom player
+        </p>
+      </div>
+
+      <!-- Trusted Shia Creators Strip -->
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <span class="text-slate-400 font-medium mr-1">Featured Channels:</span>
+        <button onclick="filterByChannel('SHIA Kids Tv')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 hover:bg-emerald-100 font-semibold border border-emerald-200/70 transition cursor-pointer">SHIA Kids TV</button>
+        <button onclick="filterByChannel('FARAJ KIDS')" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100 font-semibold border border-amber-200/70 transition cursor-pointer">Faraj Kids</button>
+        <button onclick="filterByChannel('Islamic Lessons Made Easy')" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 hover:bg-indigo-100 font-semibold border border-indigo-200/70 transition cursor-pointer">Islamic Lessons Made Easy</button>
+        <button onclick="filterByChannel('TSKids')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-800 hover:bg-rose-100 font-semibold border border-rose-200/70 transition cursor-pointer">TSKids</button>
+        <button onclick="filterByChannel('Sabeel Toons')" class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 hover:bg-teal-100 font-semibold border border-teal-200/70 transition cursor-pointer">Sabeel Toons</button>
+        <button onclick="filterByChannel('Fatimiyah')" class="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-800 hover:bg-purple-100 font-semibold border border-purple-200/70 transition cursor-pointer">Fatimiyah</button>
+      </div>
+    </div>
+
+    <!-- Video Cards Grid -->
+    <div id="videoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-slate-200/80 shadow-sm my-4">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h4 class="font-display text-xl font-bold text-slate-800">No videos matched your filter</h4>
+      <p class="text-sm text-slate-500 max-w-md mx-auto mt-1 mb-5">
+        Try switching to "All Ages" or "All Subjects", or turn on Parent/Teacher Mode to add a new YouTube video link!
+      </p>
+      <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+        Show All Videos
+      </button>
+    </div>
+
+    <!-- Trusted Shia Kids Channels Directory Footer Section -->
+    <section class="mt-12 bg-gradient-to-br from-emerald-900 to-teal-900 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Official Channel Directory</span>
+          <h3 class="font-display text-xl sm:text-2xl font-bold mt-0.5">Featured Shia Kids Channels</h3>
+          <p class="text-sm text-emerald-100/80 mt-1">Filter videos on this page or explore full playlists directly on YouTube from verified educational creators.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="bg-white/10 hover:bg-white/15 border border-white/15 rounded-2xl p-4 transition flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-200 mb-2">English • All Ages</span>
+            <h4 class="font-display font-bold text-base text-white">SHIA Kids TV</h4>
+            <p class="text-xs text-emerald-100/80 mt-1">12 Imams, Eid al-Ghadeer, Kalma, Quran poems &amp; stories.</p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+            <button onclick="filterByChannel('SHIA Kids Tv')" class="text-xs font-bold text-white bg-emerald-600/80 hover:bg-emerald-500 px-2.5 py-1 rounded-lg transition cursor-pointer">Filter Videos</button>
+            <a href="https://www.youtube.com/@SHIAKidsTv" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-amber-300 hover:text-amber-200 inline-flex items-center gap-1">YouTube &rarr;</a>
+          </div>
+        </div>
+
+        <div class="bg-white/10 hover:bg-white/15 border border-white/15 rounded-2xl p-4 transition flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-200 mb-2">English &amp; Urdu</span>
+            <h4 class="font-display font-bold text-base text-white">Faraj Kids</h4>
+            <p class="text-xs text-emerald-100/80 mt-1">Jawad &amp; Maahira animations on Imam Mahdi (atfs) &amp; Karbala.</p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+            <button onclick="filterByChannel('FARAJ KIDS')" class="text-xs font-bold text-white bg-emerald-600/80 hover:bg-emerald-500 px-2.5 py-1 rounded-lg transition cursor-pointer">Filter Videos</button>
+            <a href="https://www.youtube.com/@FarajKids" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-amber-300 hover:text-amber-200 inline-flex items-center gap-1">YouTube &rarr;</a>
+          </div>
+        </div>
+
+        <div class="bg-white/10 hover:bg-white/15 border border-amber-400/40 rounded-2xl p-4 transition flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-400/25 text-indigo-200 mb-2">Grades 3–10 • Madrasah</span>
+            <h4 class="font-display font-bold text-base text-white">Islamic Lessons Made Easy</h4>
+            <p class="text-xs text-emerald-100/80 mt-1">Clear visual explainers on Madrasa Aqaid, Fiqh rulings, and Quran Tafsir for older kids and teens.</p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+            <button onclick="filterByChannel('Islamic Lessons Made Easy')" class="text-xs font-bold text-white bg-indigo-600/90 hover:bg-indigo-500 px-2.5 py-1 rounded-lg transition cursor-pointer">Filter Videos</button>
+            <a href="https://www.youtube.com/channel/UCE_BpRCcek2SuBaX0Ming7Q" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-amber-300 hover:text-amber-200 inline-flex items-center gap-1">YouTube &rarr;</a>
+          </div>
+        </div>
+
+        <div class="bg-white/10 hover:bg-white/15 border border-amber-400/40 rounded-2xl p-4 transition flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-400/25 text-rose-200 mb-2">Prep–Grade 8 • En &amp; Ur</span>
+            <h4 class="font-display font-bold text-base text-white">TSKids (TSKids Club)</h4>
+            <p class="text-xs text-emerald-100/80 mt-1">Engaging moral stories, Ahlulbayt bedtime lessons, and Urdu/Hindi character-building animations.</p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+            <button onclick="filterByChannel('TSKids')" class="text-xs font-bold text-white bg-rose-600/90 hover:bg-rose-500 px-2.5 py-1 rounded-lg transition cursor-pointer">Filter Videos</button>
+            <a href="https://www.youtube.com/@TSKidsClub" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-amber-300 hover:text-amber-200 inline-flex items-center gap-1">YouTube &rarr;</a>
+          </div>
+        </div>
+
+        <div class="bg-white/10 hover:bg-white/15 border border-white/15 rounded-2xl p-4 transition flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-200 mb-2">Urdu &amp; Hindi</span>
+            <h4 class="font-display font-bold text-base text-white">Sabeel Toons</h4>
+            <p class="text-xs text-emerald-100/80 mt-1">Tasbeeh-e-Zahra, Panjatan Pak &amp; Urdu Islamic nasheeds.</p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+            <button onclick="filterByChannel('Sabeel Toons')" class="text-xs font-bold text-white bg-emerald-600/80 hover:bg-emerald-500 px-2.5 py-1 rounded-lg transition cursor-pointer">Filter Videos</button>
+            <a href="https://www.youtube.com/@SabeelToons" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-amber-300 hover:text-amber-200 inline-flex items-center gap-1">YouTube &rarr;</a>
+          </div>
+        </div>
+
+        <div class="bg-white/10 hover:bg-white/15 border border-white/15 rounded-2xl p-4 transition flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-200 mb-2">Akhlaq Stories</span>
+            <h4 class="font-display font-bold text-base text-white">Fatimiyah Animations</h4>
+            <p class="text-xs text-emerald-100/80 mt-1">Heartwarming animated moral stories from the lives of Ahlul Bayt.</p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+            <button onclick="filterByChannel('Fatimiyah')" class="text-xs font-bold text-white bg-emerald-600/80 hover:bg-emerald-500 px-2.5 py-1 rounded-lg transition cursor-pointer">Filter Videos</button>
+            <a href="https://www.youtube.com/results?search_query=Fatimiyah+Animations+Shia+Kids" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-amber-300 hover:text-amber-200 inline-flex items-center gap-1">YouTube &rarr;</a>
+          </div>
+        </div>
+
+        <div class="bg-white/10 hover:bg-white/15 border border-white/15 rounded-2xl p-4 transition flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-200 mb-2">Curriculum</span>
+            <h4 class="font-display font-bold text-base text-white">Kisa Kids</h4>
+            <p class="text-xs text-emerald-100/80 mt-1">Structured Shia Islamic studies, Akhlaq &amp; Ahlul Bayt projects.</p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+            <span class="text-[11px] text-emerald-200/80">External Curriculum</span>
+            <a href="https://www.youtube.com/@KisaKids" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-amber-300 hover:text-amber-200 inline-flex items-center gap-1">YouTube &rarr;</a>
+          </div>
+        </div>
+
+        <div class="bg-white/10 hover:bg-white/15 border border-white/15 rounded-2xl p-4 transition flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-200 mb-2">Fiqh &amp; Wudu</span>
+            <h4 class="font-display font-bold text-base text-white">School of Ahlulbayt</h4>
+            <p class="text-xs text-emerald-100/80 mt-1">Step-by-step Shia Wudu, Salah &amp; practical rulings for young learners.</p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+            <button onclick="filterByChannel('Schoolofahlulbayt')" class="text-xs font-bold text-white bg-emerald-600/80 hover:bg-emerald-500 px-2.5 py-1 rounded-lg transition cursor-pointer">Filter Videos</button>
+            <a href="https://www.youtube.com/results?search_query=School+of+Ahlulbayt+Kids+Wudu" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-amber-300 hover:text-amber-200 inline-flex items-center gap-1">YouTube &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200/80 py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>Panjtan Kids Academy — Curated Educational Portal for Shia Youth (Prep to Grade 10)</p>
+      <p>Distraction-free playback powered by privacy-enhanced YouTube embeds</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: SAFE DISTRACTION-FREE YOUTUBE VIDEO PLAYER                   -->
+  <!-- ===================================================================== -->
+  <div id="playerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3 sm:p-6">
+    <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-slate-200 animate-[fadeIn_0.2s_ease-out]">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-5 py-3.5 bg-emerald-950 text-white">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="modalSubjectBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400 text-emerald-950 shrink-0">Subject</span>
+          <span id="modalAgeBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-800 text-emerald-100 shrink-0">Grades</span>
+          <h3 id="modalTitle" class="font-display font-bold text-sm sm:text-base truncate">Video Title</h3>
+        </div>
+        <button onclick="closePlayerModal()" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition ml-3 cursor-pointer" title="Close Player">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Responsive 16:9 Video Iframe Wrapper -->
+      <div class="relative w-full bg-black aspect-video">
+        <iframe id="youtubeIframe"
+          class="w-full h-full"
+          src=""
+          title="Panjtan Kids Safe Video Player"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <!-- Modal Footer Info & Fallback Link -->
+      <div class="p-4 sm:px-6 sm:py-4 bg-creamBg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <p id="modalDescription" class="text-xs sm:text-sm text-slate-700 font-medium"></p>
+          <p class="text-xs text-slate-500 mt-0.5">Channel: <span id="modalChannel" class="font-semibold text-emerald-800"></span></p>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button id="modalFavBtn" onclick="toggleFavoriteFromModal()"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-white hover:bg-amber-50 text-slate-700 flex items-center gap-1.5 transition cursor-pointer">
+            <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+            </svg>
+            <span id="modalFavText">Save Video</span>
+          </button>
+
+          <a id="modalYoutubeFallback" href="#" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white flex items-center gap-1.5 shadow-sm transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <span>Open on YouTube</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: ADD CUSTOM YOUTUBE VIDEO / RESOURCE (PARENT/TEACHER MODE)    -->
+  <!-- ===================================================================== -->
+  <div id="addVideoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="px-6 py-4 bg-emerald-900 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-lg font-bold">Add YouTube Learning Resource</h3>
+          <p class="text-xs text-emerald-200">Saved automatically to your browser library</p>
+        </div>
+        <button onclick="closeAddModal()" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="addVideoForm" onsubmit="handleAddVideoSubmit(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">YouTube Video URL *</label>
+          <input type="url" id="newVideoUrl" required
+            placeholder="https://www.youtube.com/watch?v=..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          <p class="text-[11px] text-slate-500 mt-1">Supports standard watch links, youtu.be links, and YouTube Shorts.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Lesson Title *</label>
+          <input type="text" id="newVideoTitle" required
+            placeholder="e.g., Kindness of Imam Hasan (a.s.)"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Age / Grade Group *</label>
+            <select id="newVideoAge" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="prep-2">Prep – Grade 2 (Ages 5–7)</option>
+              <option value="3-5">Grades 3 – 5 (Ages 8–10)</option>
+              <option value="6-8">Grades 6 – 8 (Ages 11–13)</option>
+              <option value="9-10">Grades 9 – 10 (Ages 14–16)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Subject Category *</label>
+            <select id="newVideoSubject" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="akhlaq">Akhlaq &amp; Morals</option>
+              <option value="history">Islamic History</option>
+              <option value="aqaid">Aqaid (Beliefs)</option>
+              <option value="fiqh">Fiqh (Practical Rulings)</option>
+              <option value="quran">Quran &amp; Surahs</option>
+              <option value="urdu">Urdu Islamic Studies</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Channel / Creator Name</label>
+            <input type="text" id="newVideoChannel"
+              placeholder="e.g., SHIA Kids TV"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Duration (Optional)</label>
+            <input type="text" id="newVideoDuration"
+              placeholder="e.g., 5:30"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Short Summary for Kids</label>
+          <textarea id="newVideoDesc" rows="2"
+            placeholder="What will children learn from this video?"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+        </div>
+
+        <div id="formErrorMsg" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeAddModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm cursor-pointer">
+            Save to Library
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner (Non-blocking replacement for alert) -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-emerald-950 text-white px-4 py-3 rounded-2xl shadow-xl border border-emerald-700 text-xs sm:text-sm font-semibold">
+    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+    <span id="toastMessage">Action completed</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & CURATED SHIA KIDS VIDEO DATABASE                  -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. Age & Grade Group Definitions (Prep to Grade 10 / Ages 5-16)
+    const AGE_GROUPS = [
+      { id: 'all', label: 'All Ages', sublabel: 'Prep – Grade 10 (5–16 yrs)', badge: 'All Ages (5–16)' },
+      { id: 'prep-2', label: 'Prep – Grade 2', sublabel: 'Ages 5–7', badge: 'Prep–G2 (5–7y)' },
+      { id: '3-5', label: 'Grades 3 – 5', sublabel: 'Ages 8–10', badge: 'G3–G5 (8–10y)' },
+      { id: '6-8', label: 'Grades 6 – 8', sublabel: 'Ages 11–13', badge: 'G6–G8 (11–13y)' },
+      { id: '9-10', label: 'Grades 9 – 10', sublabel: 'Ages 14–16', badge: 'G9–G10 (14–16y)' }
+    ];
+
+    // 2. Subject Categories with Clean Color Badges & Inline SVG Icons
+    const SUBJECTS = [
+      {
+        id: 'all',
+        name: 'All Subjects',
+        pillBg: 'bg-slate-800 text-white',
+        badgeClass: 'bg-slate-100 text-slate-800 border-slate-200',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>`
+      },
+      {
+        id: 'akhlaq',
+        name: 'Akhlaq & Morals',
+        pillBg: 'bg-rose-600 text-white',
+        badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>`
+      },
+      {
+        id: 'history',
+        name: 'Islamic History',
+        pillBg: 'bg-amber-600 text-white',
+        badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+      },
+      {
+        id: 'aqaid',
+        name: 'Aqaid (Beliefs)',
+        pillBg: 'bg-indigo-600 text-white',
+        badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>`
+      },
+      {
+        id: 'fiqh',
+        name: 'Fiqh (Rulings)',
+        pillBg: 'bg-teal-600 text-white',
+        badgeClass: 'bg-teal-50 text-teal-800 border-teal-200',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>`
+      },
+      {
+        id: 'quran',
+        name: 'Quran',
+        pillBg: 'bg-emerald-700 text-white',
+        badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>`
+      },
+      {
+        id: 'urdu',
+        name: 'Urdu',
+        pillBg: 'bg-purple-600 text-white',
+        badgeClass: 'bg-purple-50 text-purple-800 border-purple-200',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>`
+      }
+    ];
+
+    // 3. Curated Real Shia Kids & Islamic Educational Videos (Verified Real YouTube IDs)
+    const DEFAULT_VIDEOS = [
+      // --- AQAID ---
+      {
+        id: 'v1',
+        youtubeId: 'vZ4tXYrlNWI',
+        title: 'Who Are The Shia? Learn the 12 Imams of Ahlul Bayt',
+        channel: 'SHIA Kids Tv',
+        ageGroup: 'prep-2',
+        subject: 'aqaid',
+        duration: '5:31',
+        description: 'A joyful introduction for young learners to the 12 Imams (a.s.) and what it means to love Ahlul Bayt.'
+      },
+      {
+        id: 'v2',
+        youtubeId: 'eMioD5exL3Q',
+        title: 'Does Imam Mahdi (atfs) Help Us in Ghaybah?',
+        channel: 'FARAJ KIDS',
+        ageGroup: '3-5',
+        subject: 'aqaid',
+        duration: '10:29',
+        description: 'Jawad & Maahira explore how our 12th Imam (atfs) guides and prays for us like the sun behind the clouds.'
+      },
+      {
+        id: 'v3',
+        youtubeId: '40p2QboproY',
+        title: 'Shia Kalma for Kids with Wilayat of Imam Ali (a.s.)',
+        channel: 'SHIA Kids Tv',
+        ageGroup: 'prep-2',
+        subject: 'aqaid',
+        duration: '1:47',
+        description: 'Easy memorization of the Kalma affirming Tawheed, Risalah, and the Wilayat of Amir al-Mu’minin (a.s.).'
+      },
+      {
+        id: 'v4',
+        youtubeId: '5h8rtWx_2Zk',
+        title: 'Usul-e-Deen: The 5 Roots of Religion Explained',
+        channel: 'Maulana Hafiz Hasan Nasrullah',
+        ageGroup: '6-8',
+        subject: 'aqaid',
+        duration: '5:55',
+        description: 'Understand Tawheed, Adalah, Nubuwwah, Imamah, and Qiyamah with relatable everyday examples.'
+      },
+      {
+        id: 'v5',
+        youtubeId: 'UiQeATzHAEQ',
+        title: 'The Roots of Religion: Usul al-Deen Explained',
+        channel: 'Islamic Lessons Made Easy',
+        ageGroup: '9-10',
+        ageGroups: ['6-8', '9-10'],
+        subject: 'aqaid',
+        duration: '5:05',
+        description: 'Clear visual explanation of the five foundational roots of Shia Islamic belief (Usul al-Deen) for middle and high school learners.'
+      },
+      {
+        id: 'v29',
+        youtubeId: 'VAXLa2A0B-g',
+        title: 'MADRASA - Adalah (Justice)',
+        channel: 'Islamic Lessons Made Easy',
+        ageGroup: '6-8',
+        ageGroups: ['3-5', '6-8'],
+        subject: 'aqaid',
+        duration: '4:42',
+        description: 'Learn what Divine Justice (Adalah) means in Islam and how Allah treats every creation with complete fairness and wisdom.'
+      },
+
+      // --- ISLAMIC HISTORY ---
+      {
+        id: 'v6',
+        youtubeId: 'UXaElDg4m68',
+        title: 'Why Did Imam Husayn (a.s.) Go to Karbala?',
+        channel: 'FARAJ KIDS',
+        ageGroup: '3-5',
+        subject: 'history',
+        duration: '7:25',
+        description: 'An age-appropriate animated story explaining Imam Husayn’s stand for truth, justice, and Islam.'
+      },
+      {
+        id: 'v7',
+        youtubeId: 'nHDDKeE2PUw',
+        title: 'Complete Faith (Kull-e-Imaan) & Eid al-Ghadeer',
+        channel: 'SHIA Kids Tv',
+        ageGroup: '6-8',
+        subject: 'history',
+        duration: '9:28',
+        description: 'Discover the historic event of Ghadeer Khumm and why Prophet Muhammad (s) appointed Imam Ali (a.s.).'
+      },
+      {
+        id: 'v8',
+        youtubeId: 'TA53eJlhjUQ',
+        title: 'What is Hadith al-Kisa? (The Event of the Cloak)',
+        channel: 'FARAJ KIDS',
+        ageGroup: 'prep-2',
+        subject: 'history',
+        duration: '7:43',
+        description: 'Learn the special gathering of the Panjatan Pak under the Yemeni cloak and the revelation of Ayah Tatheer.'
+      },
+      {
+        id: 'v9',
+        youtubeId: 'QGsKpbLGgfA',
+        title: 'The Story of Karbala: Sacrifice & Courage of Ahlul Bayt',
+        channel: 'FARAJ KIDS',
+        ageGroup: '9-10',
+        subject: 'history',
+        duration: '9:35',
+        description: 'Detailed historical overview of Ashura, Hazrat Abbas (a.s.), and Lady Zaynab (s.a.) for older youth.'
+      },
+      {
+        id: 'v10',
+        youtubeId: 'jz5oyKCDD7Y',
+        title: 'These Are My Twelve Imams - Historical Nasheed',
+        channel: 'SunBehindTheCloud',
+        ageGroup: '3-5',
+        subject: 'history',
+        duration: '3:42',
+        description: 'Inspiring English nasheed introducing the titles and legacy of all Twelve Imams of Ahlul Bayt.'
+      },
+      {
+        id: 'v30',
+        youtubeId: 'PJn2SK29D7c',
+        title: 'Kya Aap Apna Aakhri Qatra Paani De Sakte Hain? | Karbala Sacrifice (TSKids Urdu)',
+        channel: 'TSKids Urdu Hindi',
+        ageGroup: '3-5',
+        ageGroups: ['3-5', '6-8'],
+        subject: 'history',
+        duration: '5:18',
+        description: 'A moving Urdu/Hindi animated lesson inspired by the selfless spirit and water sacrifice of Karbala.'
+      },
+
+      // --- AKHLAQ & MORALS ---
+      {
+        id: 'v11',
+        youtubeId: 'e2vdTQKWHOk',
+        title: 'Imam Ali (a.s.) and the Hungry Children',
+        channel: 'Fatimiyah Animations',
+        ageGroup: 'prep-2',
+        subject: 'akhlaq',
+        duration: '2:18',
+        description: 'A touching story showing Imam Ali’s compassion, humility, and care for orphans and neighbors.'
+      },
+      {
+        id: 'v12',
+        youtubeId: 'T80vsr74kx0',
+        title: 'How Imam Ali (a.s.) Helped the Little Girl',
+        channel: 'Fatimiyah Animations',
+        ageGroup: '3-5',
+        subject: 'akhlaq',
+        duration: '4:39',
+        description: 'Learn how helping others gently and protecting their dignity is the Sunnah of Amir al-Mu’minin.'
+      },
+      {
+        id: 'v13',
+        youtubeId: 'SV4_bGV2dlo',
+        title: 'The Letter of Forgiveness: Imam Husayn’s (a.s.) Akhlaq',
+        channel: 'Fatimiyah Animations',
+        ageGroup: '6-8',
+        subject: 'akhlaq',
+        duration: '5:04',
+        description: 'Discover the power of forgiveness, generosity, and noble character from the life of Imam Husayn (a.s.).'
+      },
+      {
+        id: 'v14',
+        youtubeId: 'OA_Z3M5McJE',
+        title: 'Showing Mercy & Patience in Difficult Times',
+        channel: 'Fatimiyah Animations',
+        ageGroup: '9-10',
+        subject: 'akhlaq',
+        duration: '6:12',
+        description: 'How the Ahlul Bayt responded to hostility with grace, patience (Sabr), and moral excellence.'
+      },
+      {
+        id: 'v31',
+        youtubeId: 'QHCO1eT_HVw',
+        title: 'Why Did Lady Fatima (a.s.) Pray for Everyone Except Herself? | TSKids Club',
+        channel: 'TSKids Club',
+        ageGroup: 'prep-2',
+        ageGroups: ['prep-2', '3-5'],
+        subject: 'akhlaq',
+        duration: '4:15',
+        description: 'A touching bedtime lesson from Lady Fatima al-Zahra (s.a.) teaching children selflessness and praying for neighbors first.'
+      },
+      {
+        id: 'v32',
+        youtubeId: 'NTfG4-KC_rc',
+        title: 'The Wise King of Ajeebland | Moral Story for Kids | TSKids Club',
+        channel: 'TSKids Club',
+        ageGroup: 'prep-2',
+        ageGroups: ['prep-2', '3-5'],
+        subject: 'akhlaq',
+        duration: '4:50',
+        description: 'Join TSKids Club in Ajeebland for an engaging animated story about wisdom, honesty, and making good choices.'
+      },
+      {
+        id: 'v33',
+        youtubeId: 'xUz2LfFQn_A',
+        title: 'The Uplifter | Episode 5 | TSKids Club',
+        channel: 'TSKids Club',
+        ageGroup: '6-8',
+        ageGroups: ['3-5', '6-8'],
+        subject: 'akhlaq',
+        duration: '5:12',
+        description: 'Character-building animated episode showing kids how uplifting others with kind words and empathy reflects Islamic Akhlaq.'
+      },
+
+      // --- FIQH (PRACTICAL RULINGS) ---
+      {
+        id: 'v15',
+        youtubeId: '480_CYLNfz4',
+        title: 'How to Perform Shia Wudu Step-by-Step for Kids',
+        channel: 'Schoolofahlulbayt',
+        ageGroup: 'prep-2',
+        subject: 'fiqh',
+        duration: '3:35',
+        description: 'Clear, child-friendly guide to washing the face and arms, and wiping the head and feet (Masah).'
+      },
+      {
+        id: 'v16',
+        youtubeId: 'YA1xwKbhQFs',
+        title: 'Fantastic Fiqh: Rules & Etiquettes of Wudhu',
+        channel: 'Safeer World',
+        ageGroup: '3-5',
+        subject: 'fiqh',
+        duration: '5:28',
+        description: 'Learn the Wajib acts of Wudu, things that invalidate Wudu, and why cleanliness is half of faith.'
+      },
+      {
+        id: 'v17',
+        youtubeId: 'RuY-zCVfBnA',
+        title: 'Step-by-Step Salah & Prayer Etiquettes for Youth',
+        channel: 'Kalam Kids',
+        ageGroup: '6-8',
+        subject: 'fiqh',
+        duration: '37:09',
+        description: 'Comprehensive guide to daily prayers, Ruku, Sujood, and focusing the heart during Salah.'
+      },
+      {
+        id: 'v18',
+        youtubeId: 'dp256PNYzo4',
+        title: 'What If I Forget Something in Salah? (Fiqh Basics)',
+        channel: 'Shine With Tara',
+        ageGroup: '9-10',
+        subject: 'fiqh',
+        duration: '3:38',
+        description: 'Practical fiqh scenarios for teenagers on staying calm and mindful when praying daily Salah.'
+      },
+      {
+        id: 'v34',
+        youtubeId: 'vv5U5Xc6AU0',
+        title: 'Preconditions of Prayer - Islamic Law',
+        channel: 'Islamic Lessons Made Easy',
+        ageGroup: '6-8',
+        ageGroups: ['6-8', '9-10'],
+        subject: 'fiqh',
+        duration: '6:14',
+        description: 'Understand the essential Muqaddimat (preconditions) required before starting daily Salah—purity, time, Qiblah, and proper clothing.'
+      },
+      {
+        id: 'v35',
+        youtubeId: 'SljASvbWtxo',
+        title: 'Understanding Bidah in Islam - Islamic Law',
+        channel: 'Islamic Lessons Made Easy',
+        ageGroup: '9-10',
+        ageGroups: ['9-10'],
+        subject: 'fiqh',
+        duration: '5:48',
+        description: 'A clear, structured Fiqh & Usul explainer for high school students on what constitutes Bidah (innovation) in Islamic law.'
+      },
+
+      // --- QURAN ---
+      {
+        id: 'v19',
+        youtubeId: '_ir29Uba4gI',
+        title: 'Animals Mentioned in the Holy Quran',
+        channel: 'SHIA Kids Tv',
+        ageGroup: 'prep-2',
+        subject: 'quran',
+        duration: '5:12',
+        description: 'A joyful poetic journey through the amazing creatures mentioned in the Surahs of the Holy Quran.'
+      },
+      {
+        id: 'v20',
+        youtubeId: '9Twy_xioi24',
+        title: 'Surah An-Nas (Surah 114) Recitation & Meaning',
+        channel: 'Dawood Kids TV',
+        ageGroup: 'prep-2',
+        subject: 'quran',
+        duration: '2:39',
+        description: 'Practice clear Tajweed and memorize Surah An-Nas verse by verse with visual cues.'
+      },
+      {
+        id: 'v21',
+        youtubeId: '8Y4L77zwN4U',
+        title: 'Surah Al-Feel: Story of the Elephants & Kaaba',
+        channel: 'Luqmay',
+        ageGroup: '3-5',
+        subject: 'quran',
+        duration: '6:30',
+        description: 'Learn the historical background and tafsir of Surah Al-Feel and how Allah protected the Holy Kaaba.'
+      },
+      {
+        id: 'v22',
+        youtubeId: 'd2D6WuKlymM',
+        title: 'Quranic Stories of the Prophets: Prophet Nuh (a.s.)',
+        channel: 'Stories of the Prophets',
+        ageGroup: '6-8',
+        subject: 'quran',
+        duration: '16:46',
+        description: 'Explore the Quranic account of Prophet Nuh’s patience, the Ark, and trust in Allah’s promise.'
+      },
+      {
+        id: 'v23',
+        youtubeId: 'ICbA_GMZQoY',
+        title: 'Lessons from the Quran: Prophet Yunus (a.s.)',
+        channel: 'Stories of the Prophets',
+        ageGroup: '9-10',
+        subject: 'quran',
+        duration: '12:31',
+        description: 'Reflect on the famous Tasbih of Prophet Yunus (a.s.) and turning back to Allah with sincerity.'
+      },
+      {
+        id: 'v36',
+        youtubeId: 'GbG_vFWYoFc',
+        title: 'Tafsir Made Easy - Surah Quraysh Explained (106)',
+        channel: 'Islamic Lessons Made Easy',
+        ageGroup: '3-5',
+        ageGroups: ['3-5', '6-8'],
+        subject: 'quran',
+        duration: '4:20',
+        description: 'Verse-by-verse visual Tafsir of Surah Quraysh (Chapter 106), exploring Allah’s blessings of safety and sustenance upon Makkah.'
+      },
+
+      // --- URDU ---
+      {
+        id: 'v24',
+        youtubeId: 'j6NA5LcFpho',
+        title: 'Tasbeeh-e-Zahra (s.a.) ki Kahani | Urdu Kids Poem',
+        channel: 'Sabeel Toons',
+        ageGroup: 'prep-2',
+        subject: 'urdu',
+        duration: '3:49',
+        description: 'Beautiful Urdu animated poem teaching kids the gift of Tasbeeh-e-Fatimah (s.a.) after every prayer.'
+      },
+      {
+        id: 'v25',
+        youtubeId: 'mIjOFQQ-Syc',
+        title: 'Panjatan Hain Mere Panch | Urdu Nasheed for Kids',
+        channel: 'Sabeel Toons',
+        ageGroup: 'prep-2',
+        subject: 'urdu',
+        duration: '5:02',
+        description: 'Melodious Urdu nasheed introducing the five pure personalities of Ahlul Bayt (Panjatan Pak).'
+      },
+      {
+        id: 'v26',
+        youtubeId: 'gl3XvdeFHME',
+        title: 'Imam Hussain (a.s.) Karbala Mein Kyun Gaye? (Urdu)',
+        channel: 'Faraj Kids (ur)',
+        ageGroup: '3-5',
+        subject: 'urdu',
+        duration: '7:25',
+        description: 'Jawad & Maahira explain the message of Karbala in clear, engaging Urdu for children.'
+      },
+      {
+        id: 'v27',
+        youtubeId: 'YIBQoEFl9jU',
+        title: 'Allah Dekh Raha Hai | Iman aur Quran ka Saath (Urdu)',
+        channel: 'Islamic Kids Official',
+        ageGroup: '6-8',
+        subject: 'urdu',
+        duration: '4:37',
+        description: 'An Urdu moral story about honesty, Taqwa, and remembering that Allah is always watching.'
+      },
+      {
+        id: 'v28',
+        youtubeId: 'uGXFfBhlcjI',
+        title: 'Gharoor ka Anjam & Allah se Dosti | Urdu Moral Tale',
+        channel: 'Islamic Kids Official',
+        ageGroup: '9-10',
+        subject: 'urdu',
+        duration: '4:02',
+        description: 'Urdu educational story highlighting humility over pride and building a strong bond with Allah.'
+      },
+      {
+        id: 'v37',
+        youtubeId: 'D313_l4nISY',
+        title: 'Jab Rasta Gum Ho Jaye | Sehra Ka Rahnuma Sitara (TSKids Urdu)',
+        channel: 'TSKids Urdu Hindi',
+        ageGroup: 'prep-2',
+        ageGroups: ['prep-2', '3-5'],
+        subject: 'urdu',
+        duration: '4:35',
+        description: 'An engaging Urdu/Hindi animated moral story about finding guidance like a shining star in the desert when feeling lost.'
+      }
+    ];
+
+    // 4. Application State (with localStorage persistence & seamless brand/default migration)
+    const STORAGE_VIDEOS_KEY = 'panjtan_kids_videos_v1';
+    const STORAGE_FAVS_KEY = 'panjtan_kids_bookmarks_v1';
+
+    let state = {
+      videos: [],
+      favorites: [],
+      selectedAge: 'all',
+      selectedSubject: 'all',
+      searchQuery: '',
+      onlyFavorites: false,
+      parentMode: false,
+      activeModalVideoId: null
+    };
+
+    // Helper: Check if a video matches a selected age group (supports single or multi-grade arrays)
+    function videoMatchesAge(video, targetAge) {
+      if (targetAge === 'all') return true;
+      if (Array.isArray(video.ageGroups) && video.ageGroups.length > 0) {
+        return video.ageGroups.includes(targetAge);
+      }
+      return video.ageGroup === targetAge;
+    }
+
+    // Helper: Format display badge for single or multi-grade videos
+    function getVideoAgeBadge(video) {
+      if (Array.isArray(video.ageGroups) && video.ageGroups.length > 1) {
+        const labels = video.ageGroups.map(id => {
+          const found = AGE_GROUPS.find(g => g.id === id);
+          return found ? found.label.replace('Grades ', 'G').replace('Grade ', 'G').replace(' – ', '–') : id;
+        });
+        return labels.join(' • ');
+      }
+      const singleId = (Array.isArray(video.ageGroups) && video.ageGroups[0]) || video.ageGroup;
+      const ageInfo = AGE_GROUPS.find(a => a.id === singleId) || AGE_GROUPS[0];
+      return ageInfo.badge;
+    }
+
+    // Initialize Application
+    function initApp() {
+      try {
+        const savedVideos = localStorage.getItem(STORAGE_VIDEOS_KEY);
+        const legacyVideosV2 = localStorage.getItem('noor_kids_videos_v2');
+        const legacyVideosV1 = localStorage.getItem('noor_kids_videos_v1');
+
+        if (savedVideos) {
+          const parsed = JSON.parse(savedVideos);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            // Merge any newly added default videos seamlessly while preserving user customizations
+            const existingIds = new Set(parsed.map(v => v.id));
+            const missingDefaults = DEFAULT_VIDEOS.filter(dv => !existingIds.has(dv.id));
+            state.videos = [...parsed, ...missingDefaults];
+            if (missingDefaults.length > 0) saveVideosToStorage();
+          } else {
+            state.videos = [...DEFAULT_VIDEOS];
+          }
+        } else if (legacyVideosV2 || legacyVideosV1) {
+          // Migrate custom videos from legacy Noor Kids keys and merge with defaults
+          const rawLegacy = legacyVideosV2 || legacyVideosV1;
+          const parsedLegacy = JSON.parse(rawLegacy);
+          const customOnly = Array.isArray(parsedLegacy)
+            ? parsedLegacy.filter(v => String(v.id).startsWith('custom_'))
+            : [];
+          state.videos = [...customOnly, ...DEFAULT_VIDEOS];
+          saveVideosToStorage();
+        } else {
+          state.videos = [...DEFAULT_VIDEOS];
+        }
+
+        const savedFavs = localStorage.getItem(STORAGE_FAVS_KEY);
+        const legacyFavs = localStorage.getItem('noor_kids_favorites_v1');
+        if (savedFavs) {
+          state.favorites = JSON.parse(savedFavs) || [];
+        } else if (legacyFavs) {
+          state.favorites = JSON.parse(legacyFavs) || [];
+          saveFavoritesToStorage();
+        }
+      } catch (e) {
+        console.warn('LocalStorage unavailable, using in-memory library:', e);
+        state.videos = [...DEFAULT_VIDEOS];
+        state.favorites = [];
+      }
+
+      renderAgeTabs();
+      renderSubjectTabs();
+      updateSavedCount();
+      renderVideos();
+    }
+
+    function saveVideosToStorage() {
+      try {
+        localStorage.setItem(STORAGE_VIDEOS_KEY, JSON.stringify(state.videos));
+      } catch (e) {
+        console.warn('Could not save videos to localStorage:', e);
+      }
+    }
+
+    function saveFavoritesToStorage() {
+      try {
+        localStorage.setItem(STORAGE_FAVS_KEY, JSON.stringify(state.favorites));
+      } catch (e) {
+        console.warn('Could not save favorites to localStorage:', e);
+      }
+    }
+
+    // 5. Render Age / Grade Filter Tabs
+    function renderAgeTabs() {
+      const container = document.getElementById('ageTabsContainer');
+      container.innerHTML = AGE_GROUPS.map(group => {
+        const isActive = state.selectedAge === group.id;
+        return `
+          <button onclick="selectAge('${group.id}')"
+            class="shrink-0 px-4 py-2.5 rounded-2xl border text-left transition cursor-pointer flex flex-col ${
+              isActive
+                ? 'bg-emerald-800 text-white border-emerald-800 shadow-md shadow-emerald-900/15'
+                : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/50'
+            }">
+            <span class="font-display font-bold text-xs sm:text-sm leading-tight">${group.label}</span>
+            <span class="text-[11px] ${isActive ? 'text-amber-300 font-semibold' : 'text-slate-400'} mt-0.5">${group.sublabel}</span>
+          </button>
+        `;
+      }).join('');
+
+      const currentGroup = AGE_GROUPS.find(g => g.id === state.selectedAge);
+      document.getElementById('activeAgeSummary').textContent =
+        state.selectedAge === 'all'
+          ? 'Showing all grades (Ages 5–16)'
+          : `Filtered for ${currentGroup.label} (${currentGroup.sublabel})`;
+    }
+
+    // 6. Render Subject Category Pills
+    function renderSubjectTabs() {
+      const container = document.getElementById('subjectTabsContainer');
+      container.innerHTML = SUBJECTS.map(subj => {
+        const isActive = state.selectedSubject === subj.id;
+        return `
+          <button onclick="selectSubject('${subj.id}')"
+            class="shrink-0 px-4 py-2.5 rounded-2xl border text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-2 ${
+              isActive
+                ? `${subj.pillBg} border-transparent shadow-md`
+                : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+            }">
+            ${subj.icon}
+            <span>${subj.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // 7. Filter Actions
+    function selectAge(ageId) {
+      state.selectedAge = ageId;
+      renderAgeTabs();
+      renderVideos();
+    }
+
+    function selectSubject(subjectId) {
+      state.selectedSubject = subjectId;
+      renderSubjectTabs();
+      renderVideos();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (state.searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderVideos();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      handleSearch('');
+    }
+
+    function filterByChannel(channelName) {
+      const input = document.getElementById('searchInput');
+      input.value = channelName;
+      state.selectedAge = 'all';
+      state.selectedSubject = 'all';
+      state.onlyFavorites = false;
+      updateFavFilterButtonUI();
+      renderAgeTabs();
+      renderSubjectTabs();
+      handleSearch(channelName);
+    }
+
+    function toggleFavoritesFilter() {
+      state.onlyFavorites = !state.onlyFavorites;
+      updateFavFilterButtonUI();
+      renderVideos();
+    }
+
+    function updateFavFilterButtonUI() {
+      const btn = document.getElementById('favFilterBtn');
+      const icon = document.getElementById('favHeaderIcon');
+      if (state.onlyFavorites) {
+        btn.classList.remove('bg-emerald-800/80', 'text-emerald-100', 'border-emerald-600/70');
+        btn.classList.add('bg-amber-400', 'text-emerald-950', 'border-amber-300');
+        icon.setAttribute('fill', 'currentColor');
+        icon.classList.remove('text-amber-400');
+        icon.classList.add('text-emerald-950');
+      } else {
+        btn.classList.add('bg-emerald-800/80', 'text-emerald-100', 'border-emerald-600/70');
+        btn.classList.remove('bg-amber-400', 'text-emerald-950', 'border-amber-300');
+        icon.setAttribute('fill', 'none');
+        icon.classList.add('text-amber-400');
+        icon.classList.remove('text-emerald-950');
+      }
+    }
+
+    function resetAllFilters() {
+      state.selectedAge = 'all';
+      state.selectedSubject = 'all';
+      state.searchQuery = '';
+      state.onlyFavorites = false;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      updateFavFilterButtonUI();
+      renderAgeTabs();
+      renderSubjectTabs();
+      renderVideos();
+    }
+
+    // 8. Parent / Teacher Mode Toggle
+    function toggleParentMode() {
+      state.parentMode = !state.parentMode;
+      const btn = document.getElementById('parentModeBtn');
+      const label = document.getElementById('parentModeLabel');
+      const addBannerBtn = document.getElementById('addVideoBannerBtn');
+
+      if (state.parentMode) {
+        btn.classList.remove('bg-amber-500', 'hover:bg-amber-400', 'text-emerald-950');
+        btn.classList.add('bg-white', 'hover:bg-amber-50', 'text-emerald-950', 'ring-2', 'ring-amber-400');
+        label.textContent = 'Exit Parent Mode';
+        addBannerBtn.classList.remove('hidden');
+        showToast('Parent/Teacher Mode ON: You can add or remove custom links.');
+      } else {
+        btn.classList.add('bg-amber-500', 'hover:bg-amber-400', 'text-emerald-950');
+        btn.classList.remove('bg-white', 'hover:bg-amber-50', 'ring-2', 'ring-amber-400');
+        label.textContent = 'Parent / Teacher Mode';
+        addBannerBtn.classList.add('hidden');
+        showToast('Parent/Teacher Mode OFF');
+      }
+      renderVideos();
+    }
+
+    // 9. Render Filtered Video Grid
+    function renderVideos() {
+      const grid = document.getElementById('videoGrid');
+      const emptyState = document.getElementById('emptyState');
+      const heading = document.getElementById('resultsHeading');
+
+      const filtered = state.videos.filter(video => {
+        if (state.onlyFavorites && !state.favorites.includes(video.id)) return false;
+        if (!videoMatchesAge(video, state.selectedAge)) return false;
+        if (state.selectedSubject !== 'all' && video.subject !== state.selectedSubject) return false;
+
+        if (state.searchQuery) {
+          const haystack = `${video.title} ${video.channel} ${video.description} ${video.subject}`.toLowerCase();
+          if (!haystack.includes(state.searchQuery)) return false;
+        }
+        return true;
+      });
+
+      // Update Heading
+      const subjObj = SUBJECTS.find(s => s.id === state.selectedSubject);
+      const ageObj = AGE_GROUPS.find(a => a.id === state.selectedAge);
+      if (state.onlyFavorites) {
+        heading.textContent = `Saved Watch Later Videos (${filtered.length})`;
+      } else {
+        const subjTitle = state.selectedSubject === 'all' ? 'All Subjects' : subjObj.name;
+        const ageTitle = state.selectedAge === 'all' ? 'All Grades' : ageObj.label;
+        heading.textContent = `${subjTitle} • ${ageTitle} (${filtered.length})`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(video => {
+        const subjectInfo = SUBJECTS.find(s => s.id === video.subject) || SUBJECTS[0];
+        const ageBadgeText = getVideoAgeBadge(video);
+        const isFav = state.favorites.includes(video.id);
+        const thumbUrl = `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`;
+
+        return `
+          <article class="video-card bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl overflow-hidden flex flex-col justify-between group">
+            <div>
+              <!-- Thumbnail Container -->
+              <div onclick="openPlayerModal('${video.id}')" class="relative aspect-video bg-emerald-950 overflow-hidden cursor-pointer">
+                <img src="${thumbUrl}"
+                     alt="${escapeHtml(video.title)}"
+                     onerror="this.onerror=null; this.src='https://placehold.co/640x360/064E3B/FDE68A?text=Panjtan+Kids+Video';"
+                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+
+                <!-- Dark Gradient Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"></div>
+
+                <!-- Centered Play Button -->
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <div class="w-12 h-12 rounded-full bg-amber-400/95 group-hover:bg-amber-400 text-emerald-950 flex items-center justify-center shadow-lg transform group-hover:scale-110 transition">
+                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Age Group Tag (Top Left) -->
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-xl text-[11px] font-bold bg-emerald-950/85 text-amber-300 backdrop-blur-sm border border-white/10">
+                  ${ageBadgeText}
+                </span>
+
+                <!-- Duration Badge (Bottom Right) -->
+                ${video.duration ? `
+                  <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-lg text-[11px] font-bold bg-black/80 text-white">
+                    ${escapeHtml(video.duration)}
+                  </span>
+                ` : ''}
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-4 pb-2">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${subjectInfo.badgeClass}">
+                    ${subjectInfo.name}
+                  </span>
+                  <span class="text-[11px] font-semibold text-slate-400 truncate max-w-[130px]" title="${escapeHtml(video.channel)}">
+                    ${escapeHtml(video.channel)}
+                  </span>
+                </div>
+
+                <h4 onclick="openPlayerModal('${video.id}')"
+                    class="font-display font-bold text-base text-slate-900 group-hover:text-emerald-800 transition line-clamp-2 cursor-pointer leading-snug">
+                  ${escapeHtml(video.title)}
+                </h4>
+
+                <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+                  ${escapeHtml(video.description)}
+                </p>
+              </div>
+            </div>
+
+            <!-- Card Footer Actions -->
+            <div class="px-4 py-3 mt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+              <button onclick="openPlayerModal('${video.id}')"
+                class="flex-1 py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-700 text-emerald-800 hover:text-white font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span>Watch Lesson</span>
+              </button>
+
+              <button onclick="toggleFavorite('${video.id}')"
+                title="${isFav ? 'Remove from Saved' : 'Save to Watch Later'}"
+                class="p-2 rounded-xl border transition cursor-pointer ${
+                  isFav
+                    ? 'bg-amber-50 border-amber-300 text-amber-600'
+                    : 'bg-white border-slate-200 text-slate-400 hover:text-amber-500 hover:border-amber-200'
+                }">
+                <svg class="w-4 h-4" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                </svg>
+              </button>
+
+              ${state.parentMode ? `
+                <button onclick="deleteVideo('${video.id}')"
+                  title="Remove Video (Parent Mode)"
+                  class="p-2 rounded-xl border border-red-200 bg-red-50 hover:bg-red-600 text-red-600 hover:text-white transition cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // 10. Favorites / Watch Later Toggle
+    function toggleFavorite(videoId) {
+      const idx = state.favorites.indexOf(videoId);
+      if (idx === -1) {
+        state.favorites.push(videoId);
+        showToast('Saved to Watch Later!');
+      } else {
+        state.favorites.splice(idx, 1);
+        showToast('Removed from Saved videos');
+      }
+      saveFavoritesToStorage();
+      updateSavedCount();
+      renderVideos();
+      if (state.activeModalVideoId === videoId) {
+        updateModalFavButton(videoId);
+      }
+    }
+
+    function toggleFavoriteFromModal() {
+      if (state.activeModalVideoId) {
+        toggleFavorite(state.activeModalVideoId);
+      }
+    }
+
+    function updateSavedCount() {
+      document.getElementById('savedCount').textContent = state.favorites.length;
+    }
+
+    function updateModalFavButton(videoId) {
+      const isFav = state.favorites.includes(videoId);
+      const btn = document.getElementById('modalFavBtn');
+      const txt = document.getElementById('modalFavText');
+      if (isFav) {
+        btn.classList.add('bg-amber-100', 'border-amber-400', 'text-amber-900');
+        txt.textContent = 'Saved';
+      } else {
+        btn.classList.remove('bg-amber-100', 'border-amber-400', 'text-amber-900');
+        txt.textContent = 'Save Video';
+      }
+    }
+
+    // 11. Built-in Distraction-Free Video Player Modal
+    function openPlayerModal(videoId) {
+      const video = state.videos.find(v => v.id === videoId);
+      if (!video) return;
+
+      state.activeModalVideoId = videoId;
+      const subjectInfo = SUBJECTS.find(s => s.id === video.subject) || SUBJECTS[0];
+      const ageBadgeText = getVideoAgeBadge(video);
+
+      document.getElementById('modalTitle').textContent = video.title;
+      document.getElementById('modalSubjectBadge').textContent = subjectInfo.name;
+      document.getElementById('modalAgeBadge').textContent = ageBadgeText;
+      document.getElementById('modalDescription').textContent = video.description;
+      document.getElementById('modalChannel').textContent = video.channel;
+      document.getElementById('modalYoutubeFallback').href = `https://www.youtube.com/watch?v=${video.youtubeId}`;
+
+      // Privacy-enhanced YouTube embed with modest branding & related videos restricted to same channel
+      const embedUrl = `https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0&modestbranding=1`;
+      document.getElementById('youtubeIframe').src = embedUrl;
+
+      updateModalFavButton(videoId);
+
+      const modal = document.getElementById('playerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePlayerModal() {
+      const modal = document.getElementById('playerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('youtubeIframe').src = '';
+      state.activeModalVideoId = null;
+      document.body.style.overflow = '';
+    }
+
+    // 12. Add / Delete Video (Parent / Teacher Mode)
+    function openAddModal() {
+      document.getElementById('formErrorMsg').classList.add('hidden');
+      document.getElementById('addVideoForm').reset();
+      const modal = document.getElementById('addVideoModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAddModal() {
+      const modal = document.getElementById('addVideoModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function extractYouTubeId(url) {
+      const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i;
+      const match = url.match(regExp);
+      return match ? match[1] : null;
+    }
+
+    function handleAddVideoSubmit(event) {
+      event.preventDefault();
+      const url = document.getElementById('newVideoUrl').value.trim();
+      const title = document.getElementById('newVideoTitle').value.trim();
+      const ageGroup = document.getElementById('newVideoAge').value;
+      const subject = document.getElementById('newVideoSubject').value;
+      const channel = document.getElementById('newVideoChannel').value.trim() || 'Custom Resource';
+      const duration = document.getElementById('newVideoDuration').value.trim();
+      const description = document.getElementById('newVideoDesc').value.trim() || 'Added by Parent/Teacher for Islamic learning.';
+
+      const youtubeId = extractYouTubeId(url);
+      const errorBox = document.getElementById('formErrorMsg');
+
+      if (!youtubeId) {
+        errorBox.textContent = 'Please enter a valid YouTube video URL (e.g., https://www.youtube.com/watch?v=...).';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      const newEntry = {
+        id: 'custom_' + Date.now(),
+        youtubeId,
+        title,
+        channel,
+        ageGroup,
+        subject,
+        duration,
+        description
+      };
+
+      state.videos.unshift(newEntry);
+      saveVideosToStorage();
+      closeAddModal();
+      renderVideos();
+      showToast('New video added to Panjtan Kids Academy!');
+    }
+
+    function deleteVideo(videoId) {
+      state.videos = state.videos.filter(v => v.id !== videoId);
+      state.favorites = state.favorites.filter(id => id !== videoId);
+      saveVideosToStorage();
+      saveFavoritesToStorage();
+      updateSavedCount();
+      renderVideos();
+      showToast('Video removed from library');
+    }
+
+    // 13. Utility Helpers
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = message;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }, 3000);
+    }
+
+    // Close modals on Escape key or backdrop click
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePlayerModal();
+        closeAddModal();
+      }
+    });
+
+    document.getElementById('playerModal').addEventListener('click', (e) => {
+      if (e.target.id === 'playerModal') closePlayerModal();
+    });
+
+    document.getElementById('addVideoModal').addEventListener('click', (e) => {
+      if (e.target.id === 'addVideoModal') closeAddModal();
+    });
+
+    // Boot application on load
+    window.onload = initApp;
+  </script>
+</body>
+</html>
